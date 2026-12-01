@@ -42,11 +42,13 @@
                 }
                 */
 
+                const cleanFoods = util.parseFavorites(favorites);
+
                 const person = isStudent ? 
                     new Student(fullName, Number(age), termsAccepted, cleanFoods, major) : 
                     new Person(fullName, Number(age), termsAccepted, cleanFoods);
 
-                const cleanFoods = util.parseFavorites(favorites);
+                
 
                 /*
                 const person = {
@@ -119,8 +121,12 @@
                     "click",
                     thoughtsView.toggleShouting.bind(thoughtsView)
                 );
+
+                document.getElementById("greeting").innerHTML = 
+                `Hear the thoughts of ${person.name}!`;
             </script>
 
+            <h2 id="greeting"></h2>
             <button id="toggleShouting" type="button">Toggle Shouting</button>
             <p id="thoughts"></p>
         </main>
