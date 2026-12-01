@@ -103,11 +103,29 @@
 
                         return birthString;
                     },
+
+                    renderFavorites(){
+                        const list = document.getElementById("favorites");
+                        list.replaceChildren();
+                        if(this.person.favFoods.length > 0){
+                            for(const food of this.person.favFoods){
+                                const item = document.createElement("li");
+                                item.textContent = food;
+                                list.append(item);
+                            }
+                        }
+                        else{
+                            const item = document.createElement("li");
+                            item.textContent = "No favorite foods.";
+                            list.append(item);
+                        }
+                    },
                 
                     render(){
                         const thoughts = this.buildThoughts();
                         thoughtsElement.textContent = thoughts;
                         thoughtsElement.classList.toggle("shouting", this.isShouting);
+                        this.renderFavorites();
                     },
 
                     toggleShouting(){
@@ -131,6 +149,8 @@
             <h2 id="greeting"></h2>
             <button id="toggleShouting" type="button">Toggle Shouting</button>
             <p id="thoughts"></p>
+            <h3>Favorite Foods</h3>
+            <ul id="favorites"></ul>
         </main>
     </body>
 </html>
