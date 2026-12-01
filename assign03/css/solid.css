@@ -93,3 +93,8 @@ button{
     text-align: center;
     flex-direction: column;
 }
+
+main, .about{
+    display: flex;
+    flex-direction: row;
+}
