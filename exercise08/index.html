@@ -40,9 +40,9 @@
                     <input type="text" id="favorites" name="favorites">
                 </div>
                 <script type="module">
-                    const section = document.getElementById("majorSection");
-                    const student =  document.getElementById("student");
-                    const major = document.getElementById("major");
+                    const section = document.querySelector("#majorSection");
+                    const student =  document.querySelector("input[name='student']");
+                    const major = document.querySelector("[name='major']");
 
                     function updateStudent(){
                         section.hidden = !student.checked;
