@@ -26,13 +26,13 @@
                 let favorites = params.get("favorites");
 
                 favorites = favorites.trim();
-                let favoriteFoods = [];
+                let favFoods = [];
                 if(favorites.length > 0){
                     favFoods = favorites.split(",")
                 }
 
                 let cleanFoods = [];
-                for(let food of favoriteFoods){
+                for(let food of favFoods){
                     food = food.trim();
                     if(food.length > 0){
                         cleanFoods.push(food);
@@ -40,8 +40,8 @@
                 }
 
                 const person = isStudent ? 
-                    new Student(fullName, Number(age), termsAccepted, major) : 
-                    new Person(fullName, Number(age), termsAccepted);
+                    new Student(fullName, Number(age), termsAccepted, cleanFoods, major) : 
+                    new Person(fullName, Number(age), termsAccepted, cleanFoods);
 
                 /*
                 const person = {
@@ -79,9 +79,11 @@
                         const vcount = util.countVowels(this.person.name);
                         const vowelString = `Your name has ${vcount} vowels.`;
 
+                        const foodString = "Your favorite foods: " + this.person.favFoods.join(", ")
+
                         // Compile final output string
                         let birthString = this.person.getDescription() + " " + ancientString + 
-                            renString + " " + termsString + " " + vowelString;
+                            renString + " " + termsString + " " + vowelString + foodString;
 
                         if(this.isShouting){
                             birthString = birthString.toUpperCase();
