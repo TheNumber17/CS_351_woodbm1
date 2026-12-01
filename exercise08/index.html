@@ -51,6 +51,13 @@
 
                     student.addEventListener("change", updateStudent);
                     window.addEventListener("pageshow", updateStudent);
+
+                    const allFormsElem = document.querySelectorAll(".form-element");
+                    console.log(`Number of form elements: ${allFormsElem.length}`);
+                    allFormsElem.forEach(e => {
+                        const myInput = e.querySelector("input");
+                        console.log(`${myInput.name}`);
+                    })
                 </script>
                 <div class="submit-area">
                     <button type="submit">Submit</button>
