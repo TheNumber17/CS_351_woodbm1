@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Thoughts</title> 
+        <script src="/js/classic.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>Thoughts</h1>
+        </header>
+        <main> 
+            <script type="module">
+                import * as util from "/js/utils.js";
+                import {Person, Student} from "/js/person.js";
+
+                const params = new URLSearchParams(window.location.search);
+                let fullName = params.get("name");
+                let age = params.get("age");
+                const termsAccepted = params.has("terms");
+                const isShouting = params.has("shouting");
+                let birthYear = util.calculateBirthYear(Number(age));
+                const isStudent = params.has("student");
+                const major = params.get("major");
+                let favorites = params.get("favorites");
+
+                /*
+
+                favorites = favorites.trim();
+                let favFoods = [];
+                if(favorites.length > 0){
+                    favFoods = favorites.split(",")
+                }
+
+                let cleanFoods = [];
+                for(let food of favFoods){
+                    food = food.trim();
+                    if(food.length > 0){
+                        cleanFoods.push(food);
+                    }
+                }
+                */
+
+                const person = isStudent ? 
+                    new Student(fullName, Number(age), termsAccepted, cleanFoods, major) : 
+                    new Person(fullName, Number(age), termsAccepted, cleanFoods);
+
+                const cleanFoods = util.parseFavorites(favorites);
+
+                /*
+                const person = {
+                    name: fullName,
+                    age: Number(age),
+                    yearBirth: birthYear,
+                    termsAccepted
+                }*/
+
+                const list = [0,1,,3,,5,6];
+                const holeless = list.filter(() => true);
+                console.log("Hole:", holeless);
+                
+                const thoughtsElement = document.getElementById("thoughts");
+
+                const thoughtsView = {
+                    person,
+                    isShouting,
+                
+                    buildThoughts(person, shouting){
+
+
+                        let ancientString = "";
+                        if(this.person.age > 200){
+                            ancientString = "Wow, you are ancient! ";
+                        }
+
+                        // Check terms
+                        let termsString = "";
+                        if(this.person.termsAccepted){
+                            termsString = "Also you smell like old carpet.";
+                        }
+
+                        let renString = "";
+                        if(util.checkInRenaissance(this.person.getBirthYear())){
+                            renString = "You were born in the Renaissance period.";
+                        }
+
+                        const vcount = util.countVowels(this.person.name);
+                        const vowelString = `Your name has ${vcount} vowels.`;
+
+                        const foodString = "Your favorite foods: " + this.person.favFoods.join(", ") + ".";
+
+                        // Compile final output string
+                        let birthString = this.person.getDescription() + " " + ancientString + 
+                            renString + " " + termsString + " " + vowelString + foodString;
+
+                        if(this.isShouting){
+                            birthString = birthString.toUpperCase();
+                        }
+
+                        return birthString;
+                    },
+                
+                    render(){
+                        const thoughts = this.buildThoughts();
+                        thoughtsElement.textContent = thoughts;
+                    },
+
+                    toggleShouting(){
+                        this.isShouting = !this.isShouting;
+                        this.render();
+                    }
+                }
+
+                thoughtsView.render();
+
+                const shoutButton = document.getElementById("toggleShouting");
+                shoutButton.addEventListener(
+                    "click",
+                    thoughtsView.toggleShouting.bind(thoughtsView)
+                );
+            </script>
+
+            <button id="toggleShouting" type="button">Toggle Shouting</button>
+            <p id="thoughts"></p>
+        </main>
+    </body>
+</html>
