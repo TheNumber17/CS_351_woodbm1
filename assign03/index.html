@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
-        <link rel="stylesheet" href="/css/solid.css">
+        <link id="theme" rel="stylesheet" href="/css/solid.css">
         <title>La Galarie</title>
     </head>
     <body>
@@ -14,8 +14,8 @@
         </header>
         <nav>
             <button type="button" class="solid">Solid Mode</button>
-            <button type="button" class="silly">Silly Mode</button>
-            <button type="button" class="about">About</button>
+            <button type="button" class="silly" onclick="change()">Silly Mode</button>
+            <button type="button" class="about" onclick="window.location.href='about.html'">About</button>
             <button type="button" class="music">Music</button>
             <div class="songs">
                 <b>to use music you may have to allow the website to play audio</b>
@@ -88,6 +88,10 @@
                 const cap = document.getElementsByClassName("cap");
                 const song = document.getElementsByClassName("song");
                 const params = new URLSearchParams(window.location.search);
+                const about = document.getElementsByClassName("about");
+                const silly = document.getElementsByClassName("silly");
+                let url = new URL(window.location.href);
+                const theme = document.getElementById("theme");
 
 
                 for (i = 0; i < coll.length; i++) {
@@ -103,10 +107,17 @@
                 });
                 }
 
+                function change(){
+                    url.searchParams.set('theme', 'silly');
+                    window.location.href = url;
+                }
+
                 if(params.get("theme") === "silly"){
-                    document.getElementById("theme").href = "css/silly.css";
+                    theme.href = "css/silly.css";
+
                 }
                 else{
+                    theme.href = "css/solid.css";
                     cap[0].textContent = `Expo Music`;
                     cap[1].textContent = `Instrumental Music Not Connected To Any Particular Song`;
                     cap[2].textContent = `A Swim In The Park`;

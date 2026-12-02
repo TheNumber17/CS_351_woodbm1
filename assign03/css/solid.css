@@ -94,7 +94,7 @@ button{
     flex-direction: column;
 }
 
-main, .about{
+main .about{
     display: flex;
     flex-direction: row;
 }
