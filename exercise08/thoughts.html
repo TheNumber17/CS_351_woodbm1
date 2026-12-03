@@ -175,6 +175,16 @@
                         foodInput.focus();
                     }
                 });
+
+                document.addEventListener("keydown", 
+                (e) => {
+                    if(e.target.closest("input", "textarea")){
+                        return;
+                    }
+                    if(e.key === "s" || e.key === "S"){
+                        thoughtsView.toggleShouting();
+                    }
+                });
             </script>
 
             <h2 id="greeting"></h2>
