@@ -92,6 +92,8 @@
                 const silly = document.getElementsByClassName("silly");
                 let url = new URL(window.location.href);
                 const theme = document.getElementById("theme");
+                const portrait = document.getElementsByClassName("portrait");
+                const title = document.getElementsByClassName("title");
 
 
                 for (i = 0; i < coll.length; i++) {
@@ -114,6 +116,8 @@
 
                 if(params.get("theme") === "silly"){
                     theme.href = "css/silly.css";
+                    title[0].src = "images/cooltext2.gif";
+                    portrait[0].src = "images/chuck.jpg";
 
                 }
                 else{

@@ -1,5 +1,5 @@
 html{
-    background-color: aqua;
+    background-color: rgb(255, 178, 76);
 }
 
 body{
@@ -12,19 +12,19 @@ header{
     display: flex;
     flex-direction: row;
     justify-content: space-evenly;
-    background-color: #e08c6b;
+    background-color: #00063a;
     border: 8px solid black;
     border-bottom: none;
     align-items: center;
     max-height: 300px;
-    width: 60vw;
+    width: 70vw;
     margin-top: 15px;
     margin-bottom: 0px;
 }
 
 .title{
-    width: auto;
-    height: 300px;
+    width: 500px;
+    height: auto;
     
 }
 
