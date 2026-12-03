@@ -142,8 +142,25 @@
                     thoughtsView.toggleShouting.bind(thoughtsView)
                 );
 
-                document.getElementById("greeting").innerHTML = 
-                `Hear the thoughts of ${person.name}!`;
+                const reading = document.getElementById("greeting");
+                greeting.innerHTML
+                = `<em>Hear</em> the thoughts of ${person.name}!`;
+                
+                greeting.addEventListener(
+                    "click",
+                    () => {
+                        greeting.classList.toggle("picked");
+                    }
+                );
+                
+                greeting.addEventListener(
+                    "dblclick",
+                    () => {
+                        console.log("type:", event.type);
+                        console.log("target:", event.target);
+                        console.log("currentTarget:", event.currentTarget);
+                    }
+                );
             </script>
 
             <h2 id="greeting"></h2>
