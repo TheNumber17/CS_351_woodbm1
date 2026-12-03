@@ -7,3 +7,12 @@
 .picked{
     background-color: gold;
 }
+
+.error{
+    color: darkred;
+    font-weight:bold;
+}
+
+.invalid{
+    background-color: mistyrose;
+}

@@ -4,6 +4,7 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Personal Data</title>
+        <link rel="stylesheet" href="/css/thoughts.css" />
     </head>
     <body>
         <header>
@@ -23,6 +24,7 @@
                 <div class="form-element">
                     <label for="terms">By checking this box, you agree to the terms and conditions</label>
                     <input type="checkbox" id="terms" name="terms">
+                    <p class="error" hidden>You must accept the terms and conditions.</p>
                 </div>
                 <div class="form-element">
                     <label for="shouting">Shouting?</label>
@@ -71,7 +73,32 @@
                     allFormsElem.forEach(e => {
                         const myInput = e.querySelector("input");
                         console.log(`${myInput.name}`);
-                    })
+                    });
+
+                    const favElem = document.getElementById("favorites");
+                    console.log("Fav:", favElem.dataset.favFoods);
+
+                    const form = document.querySelector("form");
+                    const terms = document.getElementById("terms");
+                    const termsDiv = terms.closest(".form-element");
+                    const termsError = termsDiv.querySelector(".error");
+
+                    form.addEventListener("submit", 
+                    (e) => {
+                        if(!terms.checked){
+                            e.preventDefault();
+                            termsError.hidden = false;
+                            termsDiv.classList.toggle("invalid", true);
+                            terms.focus();
+                        }
+                    });
+
+                    terms.addEventListener("change", () => {
+                        if(terms.checked){
+                            termsError.hidden = true;
+                            termsDiv.classList.toggle("invalid", false);
+                        }
+                    });
                 </script>
                 <div class="submit-area">
                     <button type="submit">Submit</button>
