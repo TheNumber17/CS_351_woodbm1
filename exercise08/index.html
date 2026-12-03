@@ -14,6 +14,7 @@
                 <div class="form-element">
                     <label for="name">Name:</label>
                     <input type="text" id="name" name="name">
+                    <p id="namePreview"></p>
                 </div>
                 <div class="form-element">
                     <label for="age">Age:</label>
@@ -40,9 +41,22 @@
                     <input type="text" id="favorites" name="favorites">
                 </div>
                 <script type="module">
-                    const section = document.querySelector("#majorSection");
-                    const student =  document.querySelector("input[name='student']");
-                    const major = document.querySelector("[name='major']");
+                    import * as util from "/js/utils.js";
+
+                    const nameInput = document.getElementById("name");
+
+                    function updatePreview(){
+                        
+                        const namePreview = document.getElementById("namePreview");
+                        const fullName = util.processFullName(nameInput.value);
+                        namePreview.textContent = `You shall be known as: ${fullName}!`;
+                    }
+
+                    nameInput.addEventListener("input", updatePreview);
+                    window.addEventListener("pageshow", updatePreview);
+                    //const section = document.querySelector("#majorSection");
+                    //const student =  document.querySelector("input[name='student']");
+                    //const major = document.querySelector("[name='major']");
 
                     function updateStudent(){
                         section.hidden = !student.checked;
