@@ -68,6 +68,9 @@ nav{
     border: 8px solid black;
     border-top: 4px solid black;
     margin-bottom: 15px;
+    position: sticky;
+    z-index: 10;
+    top: 0;
 }
 
 button{
