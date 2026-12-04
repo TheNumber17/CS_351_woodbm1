@@ -137,6 +137,6 @@ button{
     image-rendering: pixelated;
 }
 
-.hide{
+.solid-only{
     display: none;
 }

@@ -5,12 +5,18 @@
         <meta name="viewport" content="width=device-width" />
         <link id="theme" rel="stylesheet" href="/css/solid.css">
         <title>La Galarie</title>
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("theme") === "silly") {
+                document.getElementById("theme").href = "css/silly.css";
+            }
+        </script>
     </head>
     <body>
         <header>
-            <img class="title" src="images/cooltext.png" alt="La Galarie Elegante et Authentique">
+            <img class="title solid-only" src="images/cooltext.png" alt="La Galarie Elegante et Authentique">
             <img class="title silly-only" src="images/cooltext2.gif" alt="La Galarie animated banner">
-            <img class="portrait" src="images/france.jpg" alt="Trent Moraeu">
+            <img class="portrait solid-only" src="images/france.jpg" alt="Trent Moraeu">
             <img class="portrait silly-only" src="images/chuck.jpg" alt="Chuck portrait">
         </header>
         <nav>
@@ -91,11 +97,13 @@
                 </div>
                 <div class="bike-ad silly-only">
                     <img src="images/motorcyclead.jpg" alt="Dude riding a motorcycle">
-                    <p>Click here for free motorcycle!!!</p>
+                    <figure>
+                            <figcaption>Click here for free motorcycle!!!</figcaption>
+                            <audio controls src="audio/drive.mp3"></audio>
+                    </figure>
                 </div>
             </section>
         </main>
-        <img src="images/stablecss.jpg" id="secret" hidden>
         <footer>
             <a href="?theme=silly">Silly mode</a>
             <a href="?">Serious mode</a>
