@@ -1,3 +1,9 @@
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
 html{
     background-image: url(../images/arena.jpg);
     font-family: "Comic Sans MS";
@@ -129,4 +135,8 @@ button{
 
 .runOver{
     image-rendering: pixelated;
+}
+
+.hide{
+    display: none;
 }

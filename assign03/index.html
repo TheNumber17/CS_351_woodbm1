@@ -12,9 +12,9 @@
             <img class="portrait" src="images/france.jpg" alt="Trent Moraeu">
         </header>
         <nav>
-            <button type="button" class="solid" onclick="change()">Solid Mode</button>
-            <button type="button" class="silly" onclick="change()">Silly Mode</button>
-            <button type="button" class="about" onclick="window.location.href='about.html'">About</button>
+            <button type="button" class="solid" onclick="changeStyle()">Solid Mode</button>
+            <button type="button" class="silly" onclick="changeStyle()">Silly Mode</button>
+            <button type="button" class="about" onclick="window.location.href = 'about.html'">About</button>
             <button type="button" class="music">Music</button>
             <div class="songs">
                 <b>to use music you may have to allow the website to play audio</b>
@@ -47,11 +47,13 @@
         </div>
         <main>
             <!--Remember to fill in alt text for pictures-->
-            <p class="intro">
-                Welcome to Trent Moraeu's La Galarie Elegante et Authentique. Take a look at the exciting and perplexing, 
-                hell, maybe even tear jerking photography of Trent Moraeu. Dare you look at his magnificent pictures, you might 
-                just explode.
-            </p>
+            <section class="intro">
+                <p>
+                    Welcome to Trent Moraeu's La Galarie Elegante et Authentique. Take a look at the exciting and perplexing, 
+                    hell, maybe even tear jerking photography of Trent Moraeu. Dare you look at his magnificent pictures, you might 
+                    just explode.
+                </p>
+            </section>
             <img src="images/Tree.jpg" alt="A barren tree with a field behind it">
             <div class="picdesc">
                 <p>
@@ -112,7 +114,24 @@
                 const crash = document.getElementById("crash");
                 const secret = document.getElementById("secret");
 
-
+                if(params.get("theme") === "silly"){
+                    theme.href = "css/silly.css";
+                    title[0].src = "images/cooltext2.gif";
+                    portrait[0].src = "images/chuck.jpg";
+                    bikeAd.hidden = false;
+                }
+                else{
+                    theme.href = "css/solid.css";
+                    title[0].src = "images/cooltext.png";
+                    portrait[0].src = "images/france.jpg";
+                    cap[0].textContent = `Expo Music`;
+                    cap[1].textContent = `Instrumental Music Not Connected To Any Particular Song`;
+                    cap[2].textContent = `A Swim In The Park`;
+                    song[0].src = "audio/Expo.mp3";
+                    song[1].src = "audio/Instrumental.mp3";
+                    song[2].src = "audio/Swim.mp3";
+                    
+                }
 
                 for (i = 0; i < coll.length; i++) {
                     coll[i].addEventListener("click", function() {
@@ -127,8 +146,8 @@
                 });
                 }
 
-                function change(){
-                    if(!(params.get("theme") === "silly")){
+                function changeStyle(){
+                    if(params.get("theme") !== "silly"){
                     url.searchParams.set('theme', 'silly');
                     window.location.href = url;
                     }
@@ -179,24 +198,6 @@
                     idle.pause();
                 }
 
-                if(params.get("theme") === "silly"){
-                    theme.href = "css/silly.css";
-                    title[0].src = "images/cooltext2.gif";
-                    portrait[0].src = "images/chuck.jpg";
-                    bikeAd.hidden = false;
-                }
-                else{
-                    theme.href = "css/solid.css";
-                    title[0].src = "images/cooltext.png";
-                    portrait[0].src = "images/france.jpg";
-                    cap[0].textContent = `Expo Music`;
-                    cap[1].textContent = `Instrumental Music Not Connected To Any Particular Song`;
-                    cap[2].textContent = `A Swim In The Park`;
-                    song[0].src = "audio/Expo.mp3";
-                    song[1].src = "audio/Instrumental.mp3";
-                    song[2].src = "audio/Swim.mp3";
-                    
-                }
             </script>
         </footer>
     </body>
