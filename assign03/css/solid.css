@@ -19,22 +19,25 @@ body{
 main{
     background-color: aliceblue;
     border: 5px solid black;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1980px));
+    place-items: center;
     width: 80vw;
+    max-width: 1000px;
 }
 
 header{
     display: flex;
     flex-direction: row;
-    justify-content: space-evenly;
+    gap: 5vw;
     background-color: #e08c6b;
     border: 8px solid black;
     border-bottom: none;
     align-items: center;
-    max-height: 300px;
+    max-height: 350px;
+    max-width: 1100px;
     width: 60vw;
+    height: 35vw;
     margin-top: 15px;
     margin-bottom: 0px;
 }
@@ -48,7 +51,7 @@ header{
 
 .portrait{
     width: auto;
-    height: 285px;
+    height: 25vw;
     border: 4px solid black;
 }
 
@@ -57,6 +60,7 @@ main img{
     max-height: 100%;
     height: auto;
     border: 4px solid #808DFF;
+    margin-left: 15vw;
 }
 
 main p{
@@ -71,11 +75,13 @@ main p{
 }
 
 nav{
-    display: grid;
-    grid-template-columns: repeat(4, 15vw);
-    grid-template-rows: repeat(2, auto);
+    background-color: #E06B84;
+    display: flex;
+    flex-direction: row;
     border: 8px solid black;
-    gap: 0px;
+    gap: 48vw;
+    padding-left: 1vw;
+    padding-right: 1vw;
     border-top: 4px solid black;
     margin-bottom: 15px;
     position: sticky;
@@ -84,7 +90,7 @@ nav{
 }
 
 button{
-    background-color: #E06B84;
+    
     width: 15vw;
 }
 
@@ -93,8 +99,6 @@ button{
     display: none;
     grid-column: span 4;
     flex-direction: row;
-    align-items: center;
-    text-align: center;
     padding: 4px;
     background-color: #E06B84;
     z-index: 1;
@@ -116,6 +120,6 @@ img .about{
     margin: 4px;
 }
 
-.hide{
+.silly-only{
     display: none;
 }
