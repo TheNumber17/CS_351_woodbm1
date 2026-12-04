@@ -4,6 +4,24 @@
     box-sizing: border-box;
 }
 
+@media (min-width: 768px){
+    html{
+        font-size: small;
+    }
+    header{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    main{
+        max-width: 600px;
+    }
+    main img{
+        max-width: 400px;
+    }
+}
+
 html{
     background-color: lightblue;
     font-size: medium;
@@ -19,11 +37,19 @@ body{
 main{
     background-color: aliceblue;
     border: 5px solid black;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.gallery-grid{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1980px));
-    place-items: center;
-    width: 80vw;
-    max-width: 1000px;
+}
+
+.photo-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 header{
@@ -43,24 +69,22 @@ header{
 }
 
 .title{
-    width: auto;
-    height: 300px;
+    height: auto;
+    width: 300px;
     
 }
 
-
 .portrait{
     width: auto;
-    height: 25vw;
+    height: 23vw;
     border: 4px solid black;
 }
 
 main img{
-    width: 50vw;
-    max-height: 100%;
+    height: auto;
+    max-width: 100%;
     height: auto;
     border: 4px solid #808DFF;
-    margin-left: 15vw;
 }
 
 main p{
@@ -95,13 +119,8 @@ button{
 }
 
 .songs{
-    overflow: hidden;
-    display: none;
-    grid-column: span 4;
-    flex-direction: row;
     padding: 4px;
     background-color: #E06B84;
-    z-index: 1;
 }
 
 .list{
@@ -123,3 +142,4 @@ img .about{
 .silly-only{
     display: none;
 }
+
