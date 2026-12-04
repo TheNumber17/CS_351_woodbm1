@@ -18,7 +18,7 @@
             <button type="button" class="music">Music</button>
             <div class="songs">
                 <b>to use music you may have to allow the website to play audio</b>
-                <p>Listen to music on your gallery walk!</p>
+                <p>Listen to music on your walk!</p>
                 <div class="list">
                     <figure>
                         <figcaption class="cap"></figcaption>
@@ -175,6 +175,8 @@
                     secret.src = "images/fire.gif";
                     bikeOn = false;
                     theme.href = "css/crazy.css";
+                    drive.pause();
+                    idle.pause();
                 }
 
                 if(params.get("theme") === "silly"){
