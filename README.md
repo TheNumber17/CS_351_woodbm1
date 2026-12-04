@@ -87,3 +87,20 @@ Experiments with basic JavaScript (professor edition).
 ### exercise06
 
 Experiments with basic Javascript
+
+### exercise07
+
+More Javascript experiments
+
+### assign03
+
+A website where you can take a gallery walk with serious and silly css styles
+
+### assign03-old
+
+A very cool website where you can go on gallery walks, ride motorcycles, and destroy walls
+
+NOTE FOR INSTRUCTOR: As you may have been able to tell, many of my commits were for making 
+an entirely different website before I realized I was wayyy off the mark. As such, I have 
+included a branch for the old website if you would like to see the website I was progressing 
+on for a while. Please see the assign03-old branch if you choose to continue.

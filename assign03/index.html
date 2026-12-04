@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link id="theme" rel="stylesheet" href="/css/solid.css">
+        <title>La Galarie</title>
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("theme") === "silly") {
+                document.getElementById("theme").href = "css/silly.css";
+            }
+        </script>
+    </head>
+    <body>
+        <header>
+            <img class="title solid-only" src="images/cooltext.png" alt="La Galarie Elegante et Authentique">
+            <img class="title silly-only" src="images/cooltext2.gif" alt="La Galarie animated banner">
+            <img class="portrait solid-only" src="images/france.jpg" alt="Trent Moraeu">
+            <img class="portrait silly-only" src="images/chuck.jpg" alt="Chuck portrait">
+        </header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+        </nav>
+        <main>
+            <!--NOTE FOR INSTRUCTOR: Please see README for mismatched commits info-->
+            <section class="intro">
+                <p>
+                    Welcome to Trent Moraeu's La Galarie Elegante et Authentique. Take a look at the exciting and perplexing, 
+                    hell, maybe even tear jerking photography of Trent Moraeu. Dare you look at his magnificent pictures, you might 
+                    just explode.
+                </p>
+            </section>
+            <section class="gallery-grid">
+                <article class="photo-card">
+                    <img src="images/Tree.jpg" alt="A barren tree with a field behind it">
+                    <div class="picdesc">
+                        <p>
+                            This photo is of a tree. It sways with the wind, but its roots keep it grounded. This is a metaphor 
+                            for something. If you look at the photo more, you just might find out what it is.
+                        </p>
+                        <p>
+                            This photo was taken at North Star Orchards while I was riding on a trailer. For a shot that was taken 
+                            while in motion its actually balanced really nicely.
+                        </p>
+                    </div>
+                </article>
+                <article class="photo-card">
+                    <img src="images/Sun.jpg" alt="The sun framed by multiple vines">
+                    <div class="picdesc">
+                        <p>
+                            This lens flare is electrifying, isn't it? That's because this photo uses real sunlight. You're getting
+                            real Vitamin D right now.
+                        </p>
+                        <p>
+                            This photo was taken near Wolfspeed Deliveries. I didn't know how to do lens flairs so I tried it for 
+                            a few photos until I got this one. For some reason it also kind of looks like the sun is staring at 
+                            you while the vines are taking you over.
+                        </p>
+                    </div>
+                </article>
+                <article class="photo-card">
+                    <img src="images/Rain.jpg" alt="A rain drop about to fall off a leaf">
+                    <div class="picdesc">
+                        <p>
+                            Check out this leaf, its got a rain droplet and its falling off. How does one even take a picture of
+                            that? My above-average reflexes caught it, of course, I saw it falling off the leaf and I got out my
+                            camera just as it was leaving. Thats how fast I am.
+                        </p>
+                        <p>
+                            This photo was taken on Suny Poly Campus. It started to rain while I was finishing up my photography
+                            assignment, and I thought it'd be cool if I got a photo of a raindrop falling off the leaf. Its definitely
+                            really hard, but if you are patient and line up a shot beforehand you can use multishot as it drips off
+                            the leaf.
+                        </p>
+                    </div>
+                </article>
+            </section>
+            <section class="extras">
+                <div class="songs">
+                    <p><strong>to use music you may have to allow the website to play audio</strong></p>
+                    <p>Listen to music on your walk!</p>
+                    <div class="list">
+                        <figure>
+                            <figcaption class="cap">Expo Music</figcaption>
+                            <audio controls class="song" src="audio/Expo.mp3"></audio>
+                        </figure>
+                        <figure>
+                            <figcaption class="cap">Instrumental Music Not Connected To Any Particular Song</figcaption>
+                            <audio controls class="song" src="audio/Instrumental.mp3"></audio>
+                        </figure>
+                        <figure>
+                            <figcaption class="cap">A Swim In The Park</figcaption>
+                            <audio controls class="song" src="audio/Swim.mp3"></audio>
+                        </figure>
+                    </div>
+                </div>
+                <div class="bike-ad silly-only">
+                    <img src="images/motorcyclead.jpg" alt="Dude riding a motorcycle">
+                    <figure>
+                            <figcaption>Click here for free motorcycle!!!</figcaption>
+                            <audio controls src="audio/drive.mp3"></audio>
+                    </figure>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <a href="?theme=silly">Silly mode</a>
+            <a href="?">Serious mode</a>
+        </footer>
+    </body>
+</html>
