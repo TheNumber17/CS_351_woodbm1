@@ -43,6 +43,7 @@
             <img src="images/cyclemotor.png" id="bike" alt="Your motorcycle!" hidden>
             <audio src="audio/idle.mp3" id="idle" hidden loop></audio>
             <audio src="audio/drive.mp3" id="drive" hidden loop></audio>
+            <audio src="audio/explosion.mp3" id="crash" hidden></audio>
         </div>
         <main>
             <!--Remember to fill in alt text for pictures-->
@@ -89,7 +90,7 @@
                 </p>
             </div>
         </main>
-        <div id="secret" hidden></div>
+        <img src="images/stablecss.jpg" id="secret" hidden>
         <footer>
             <script>
                 var coll = document.getElementsByClassName("music");
@@ -108,7 +109,9 @@
                 let bikeOn = false;
                 const idle = document.getElementById("idle");
                 const drive = document.getElementById("drive");
+                const crash = document.getElementById("crash");
                 const secret = document.getElementById("secret");
+
 
 
                 for (i = 0; i < coll.length; i++) {
@@ -133,6 +136,7 @@
                 () => {
                     bike.hidden = false;
                     bikeOn = true;
+                    secret.hidden = false;
 
                     idle.play();
                 });
@@ -142,6 +146,12 @@
                     if (bikeOn === true) {
                         drive.play();
                         idle.pause();
+                        if (window.innerHeight + window.scrollY 
+                        >= document.documentElement.scrollHeight){
+                            bike.src = "images/boom.gif"
+                            crash.play();
+                            setTimeout(destroyTheWall(), 3000);
+                        }
                     }
                 });
 
@@ -152,6 +162,14 @@
                         idle.play();
                     }
                 });
+
+                function destroyTheWall(){
+                    bike.hidden = true;
+                    bikeAd.hidden = true;
+                    secret.src = "images/fire.gif";
+                    bikeOn = false;
+                    theme.href = "css/crazy.css";
+                }
 
                 if(params.get("theme") === "silly"){
                     theme.href = "css/silly.css";

@@ -35,7 +35,7 @@ header{
 }
 
 main{
-    background-color: aliceblue;
+    background-color: red;
     border: 5px solid black;
     display: flex;
     flex-direction: column;
@@ -114,5 +114,10 @@ button{
 }
 
 #secret{
-    background-image: url("images/arena.jpg");
+    background-image: url("images/stablecss.jpg");
+    width: 99vw;
+}
+
+.runOver{
+    image-rendering: pixelated;
 }
