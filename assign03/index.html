@@ -12,7 +12,7 @@
             <img class="portrait" src="images/france.jpg" alt="Trent Moraeu">
         </header>
         <nav>
-            <button type="button" class="solid">Solid Mode</button>
+            <button type="button" class="solid" onclick="change()">Solid Mode</button>
             <button type="button" class="silly" onclick="change()">Silly Mode</button>
             <button type="button" class="about" onclick="window.location.href='about.html'">About</button>
             <button type="button" class="music">Music</button>
@@ -37,7 +37,7 @@
         </nav>
         <div id="bikeAd" hidden>
             <img src="images/motorcyclead.jpg" alt="Dude riding a motorcycle">
-            <a href="">Click here for free motorcycle!!!</a>
+            <a>Click here for free motorcycle!!!</a>
         </div>
         <div id="motorcycle">
             <img src="images/cyclemotor.png" id="bike" alt="Your motorcycle!" hidden>
@@ -128,8 +128,14 @@
                 }
 
                 function change(){
+                    if(!(params.get("theme") === "silly")){
                     url.searchParams.set('theme', 'silly');
                     window.location.href = url;
+                    }
+                    else{
+                        url.searchParams.set('theme', '');
+                        window.location.href = url;
+                    }
                 }
 
                 bikeAd.addEventListener("click", 
