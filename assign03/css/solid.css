@@ -4,28 +4,12 @@
     box-sizing: border-box;
 }
 
-@media (min-width: 768px){
-    html{
-        font-size: small;
-    }
-    header{
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-    }
-
-    main{
-        max-width: 600px;
-    }
-    main img{
-        max-width: 400px;
-    }
-}
 
 html{
     background-color: lightblue;
-    font-size: medium;
+    font-size: small;
     font-family: 'Courier New', Courier, monospace;
+    color: #111111;
 }
 
 body{
@@ -43,7 +27,8 @@ main{
 
 .gallery-grid{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1980px));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
 }
 
 .photo-card{
@@ -103,7 +88,8 @@ nav{
     display: flex;
     flex-direction: row;
     border: 8px solid black;
-    gap: 48vw;
+    gap: 1.5rem;
+    justify-content: center;
     padding-left: 1vw;
     padding-right: 1vw;
     border-top: 4px solid black;
@@ -113,21 +99,17 @@ nav{
     top: 0;
 }
 
+h1, h2, h3{
+    margin: 0;
+}
+
 button{
-    
     width: 15vw;
 }
 
 .songs{
     padding: 4px;
     background-color: #E06B84;
-}
-
-.list{
-    display: flex;
-    font-weight: bold;
-    text-align: center;
-    flex-direction: column;
 }
 
 main .about{
@@ -141,5 +123,17 @@ img .about{
 
 .silly-only{
     display: none;
+}
+
+@media (min-width: 768px){
+    html{
+        font-size: medium;
+    }
+    header{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+
 }
 

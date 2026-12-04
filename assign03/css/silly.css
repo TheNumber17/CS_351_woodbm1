@@ -104,39 +104,6 @@ button{
     flex-direction: column;
 }
 
-#bikeAd{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: orangered;
-    border: 3px solid black;
-    padding: 8px;
-    margin-bottom: 15px;
-}
-
-#bikeAd img{
-    width: 300px;
-    height: 149px;
-    border: 2px solid blue;
-}
-
-#bike{
-    width: 300px;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-#secret{
-    background-image: url("images/stablecss.jpg");
-    width: 99vw;
-}
-
-.runOver{
-    image-rendering: pixelated;
-}
-
 .solid-only{
     display: none;
 }
