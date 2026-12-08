@@ -30,7 +30,8 @@
     "e06": "serve exercise06",
     "e07": "serve exercise07",
     "a03": "serve assign03",
-    "e08": "serve exercise08"
+    "e08": "serve exercise08",
+    "e09": "serve exercise09/public"
   },
   "dependencies": {
     "express": "^5.2.1"
