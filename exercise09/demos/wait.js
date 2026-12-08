@@ -3,7 +3,7 @@ function wait(ms) {
         setTimeout(resolve, ms);
     });
 }
-
+/*
 wait(1000)
     .then(() => {
         console.log("Ready...");
@@ -17,6 +17,17 @@ wait(1000)
         console.log("Go!");
     })
     .catch(err => console.error(err.message));
-
+*/
 const p = wait(1000);
 console.log(p);
+
+async function countdown(){
+    console.log("Ready...");
+    await wait(1000);
+    console.log("Set...");
+    await wait(1000);
+    console.log("Go!");
+}
+
+countdown();
+console.log("Waiting for race to start...");
