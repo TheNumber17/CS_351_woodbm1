@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Personal Data</title>
+        <link rel="stylesheet" href="/css/thoughts.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Personal Data</h1>
+        </header>
+        <main>
+            <form action="thoughts" method="get">
+                <div class="form-element">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name">
+                    <p id="namePreview"></p>
+                </div>
+                <div class="form-element">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age">
+                </div>
+                <div class="form-element">
+                    <label for="terms">By checking this box, you agree to the terms and conditions</label>
+                    <input type="checkbox" id="terms" name="terms">
+                    <p class="error" hidden>You must accept the terms and conditions.</p>
+                </div>
+                <div class="form-element">
+                    <label for="shouting">Shouting?</label>
+                    <input type="checkbox" id="shouting" name="shouting">
+                </div>
+                <div class="form-element">
+                    <label for="student">Student?</label>
+                    <input type="checkbox" id="student" name="student">
+                </div>
+                <div id="majorSection" class="form-element" hidden>
+                    <label for="major">Major:</label>
+                    <input type="text" id="major" name="major" disabled>
+                </div>
+                <div class="form-element">
+                    <label for="favorites">Favorite Foods:</label>
+                    <input type="text" id="favorites" name="favorites">
+                </div>
+                <script type="module">
+                    import * as util from "/js/utils.js";
+
+                    const nameInput = document.getElementById("name");
+
+                    function updatePreview(){
+                        
+                        const namePreview = document.getElementById("namePreview");
+                        const fullName = util.processFullName(nameInput.value);
+                        namePreview.textContent = `You shall be known as: ${fullName}!`;
+                    }
+
+                    nameInput.addEventListener("input", updatePreview);
+                    window.addEventListener("pageshow", updatePreview);
+                    //const section = document.querySelector("#majorSection");
+                    //const student =  document.querySelector("input[name='student']");
+                    //const major = document.querySelector("[name='major']");
+
+                    function updateStudent(){
+                        section.hidden = !student.checked;
+                        major.disabled = !student.checked;
+                    }
+
+                    student.addEventListener("change", updateStudent);
+                    window.addEventListener("pageshow", updateStudent);
+
+                    const allFormsElem = document.querySelectorAll(".form-element");
+                    console.log(`Number of form elements: ${allFormsElem.length}`);
+                    allFormsElem.forEach(e => {
+                        const myInput = e.querySelector("input");
+                        console.log(`${myInput.name}`);
+                    });
+
+                    const favElem = document.getElementById("favorites");
+                    console.log("Fav:", favElem.dataset.favFoods);
+
+                    const form = document.querySelector("form");
+                    const terms = document.getElementById("terms");
+                    const termsDiv = terms.closest(".form-element");
+                    const termsError = termsDiv.querySelector(".error");
+
+                    form.addEventListener("submit", 
+                    (e) => {
+                        if(!terms.checked){
+                            e.preventDefault();
+                            termsError.hidden = false;
+                            termsDiv.classList.toggle("invalid", true);
+                            terms.focus();
+                        }
+                    });
+
+                    terms.addEventListener("change", () => {
+                        if(terms.checked){
+                            termsError.hidden = true;
+                            termsDiv.classList.toggle("invalid", false);
+                        }
+                    });
+                </script>
+                <div class="submit-area">
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+        </main>
+    </body>
+</html>

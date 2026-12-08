@@ -70,7 +70,8 @@ Demonstrate adding CSS.
 
 ### exercise05
 
-Experiments with different CSS layouts
+Experiments with different CSS layouts.
+
 ### profexercise04
 
 Demonstrates adding CSS (professor edition).
@@ -104,3 +105,8 @@ NOTE FOR INSTRUCTOR: As you may have been able to tell, many of my commits were 
 an entirely different website before I realized I was wayyy off the mark. As such, I have 
 included a branch for the old website if you would like to see the website I was progressing 
 on for a while. Please see the assign03-old branch if you choose to continue.
+Experiments with basic Javascript.
+
+### exercise08
+
+Experiments with DOM manipulation and events.

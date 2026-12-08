@@ -29,7 +29,8 @@
     "p06": "serve profexercise06",
     "e06": "serve exercise06",
     "e07": "serve exercise07",
-    "a03": "serve assign03"
+    "a03": "serve assign03",
+    "e08": "serve exercise08"
   },
   "dependencies": {
     "express": "^5.2.1"
