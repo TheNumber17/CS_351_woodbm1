@@ -56,9 +56,9 @@
 
                     nameInput.addEventListener("input", updatePreview);
                     window.addEventListener("pageshow", updatePreview);
-                    //const section = document.querySelector("#majorSection");
-                    //const student =  document.querySelector("input[name='student']");
-                    //const major = document.querySelector("[name='major']");
+                    const section = document.querySelector("#majorSection");
+                    const student =  document.querySelector("input[name='student']");
+                    const major = document.querySelector("[name='major']");
 
                     function updateStudent(){
                         section.hidden = !student.checked;
