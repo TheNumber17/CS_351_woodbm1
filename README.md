@@ -70,7 +70,8 @@ Demonstrate adding CSS.
 
 ### exercise05
 
-Experiments with different CSS layouts
+Experiments with different CSS layouts.
+
 ### profexercise04
 
 Demonstrates adding CSS (professor edition).
@@ -86,4 +87,8 @@ Experiments with basic JavaScript (professor edition).
 
 ### exercise06
 
-Experiments with basic Javascript
+Experiments with basic Javascript.
+
+### exercise08
+
+Experiments with DOM manipulation and events.
