@@ -1,0 +1,2 @@
+### List all guests
+GET http://localhost:3000/api/guests
