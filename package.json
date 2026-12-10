@@ -31,9 +31,9 @@
     "e07": "serve exercise07",
     "a03": "serve assign03",
     "e08": "serve exercise08",
-    "e09": "serve exercise09/public"
+    "e09": "serve --watch exercise09/server.js"
   },
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.3.0"
   }
 }
